@@ -15,6 +15,13 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+    configurations.all {
+        resolutionStrategy.dependencySubstitution {
+            // Substitute legacy JCenter artifact with its JitPack mirror.
+            substitute module('com.budiyev.android:code-scanner:2.1.0') with module('com.github.yuriy-budiyev:code-scanner:v2.1.0')
+        }
     }
 }
 
